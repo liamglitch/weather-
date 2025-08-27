@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weather</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Canvas hujan (di atas semua) -->
+  <canvas id="rainCanvas"></canvas>
+
+  <header class="container">
+    <h1>Weather App <span class="muted">(+ Analog Clock & Rain)</span></h1>
+    <form id="searchForm" class="search">
+      <input id="cityInput" type="text" placeholder="Cari kota... (misal: Jakarta)" required />
+      <button type="submit">Cari</button>
+      <button type="button" id="useLocation">Pakai Lokasi Saya</button>
+    </form>
+  </header>
+
+  <main class="container grid">
+    <section class="card" id="weatherCard">
+      <h2 id="city">—</h2>
+      <div class="tempRow">
+        <img id="icon" alt="" />
+        <div class="tempWrap">
+          <div id="temp" class="temp">—°C</div>
+          <div id="desc" class="desc">—</div>
+        </div>
+      </div>
+      <div class="meta">
+        <span>🌡 Feels like: <strong id="feels">—°C</strong></span>
+        <span>💧 Humidity: <strong id="hum">—%</strong></span>
+        <span>🌬 Wind: <strong id="wind">— m/s</strong></span>
+      </div>
+      <small id="note" class="note"></small>
+    </section>
+
+    <section class="card clockCard">
+      <h2>Analog Clock</h2>
+      <div class="clock">
+        <div class="hand hour"  id="hourHand"></div>
+        <div class="hand minute" id="minuteHand"></div>
+        <div class="hand second" id="secondHand"></div>
+        <div class="center"></div>
+      </div>
+      <div class="digital" id="digitalClock">--:--:--</div>
+    </section>
+  </main>
+
+  <footer class="container foot">
+    <small>Tips: gerakkan kursor/geser jari  tetesan hujan akan “mengikuti” titikmu saat cuaca hujan.</small>
+    
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
